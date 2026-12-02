@@ -208,6 +208,13 @@
   .badge-fallback { display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--accent); background: #fff; color: var(--brand); font-weight: 700; font-size: 13px; }
   .bw .badge-fallback { width: 64px; height: 64px; margin: 0 auto 8px; }
   .cert .badge-fallback { flex: none; width: 72px; height: 72px; }
+  .rev-note { color: var(--muted); font-size: 14px; margin: -20px 0 24px; }
+  .rev-timeline { padding-left: 34px; }
+  .rev-timeline .job::before { content: attr(data-rev); left: -51px; top: 22px; width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; font: 700 15px/1 "Inter", sans-serif; display: grid; place-items: center; border: 3px solid var(--bg); box-sizing: content-box; }
+  .rev-timeline .job.current::before { background: var(--accent); }
+  .rev-timeline .job.current .when::after { content: "Current revision"; margin-left: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  section.alt .rev-timeline .job::before { border-color: #efece4; }
+  @media (max-width: 860px) { .rev-timeline { padding-left: 30px; } .rev-timeline .job::before { left: -47px; width: 28px; height: 28px; font-size: 13px; } }
   /* Contact */
   .contact { text-align: center; }
   .contact .sec-head { margin: 0 auto 32px; }
@@ -407,8 +414,9 @@
       <p class="reveal" style="margin:18px 0 0;"><a class="more" href="https://www.linkedin.com/in/amolchitte/details/recommendations/" target="_blank" rel="noopener">Read all 17 recommendations on LinkedIn →</a></p>
 
       <div class="sec-head reveal" style="margin-top:56px;"><span class="eyebrow">Experience</span><h2>Professional journey</h2></div>
-      <div class="timeline">
-        <div class="job reveal">
+      <p class="reveal rev-note">Career revision history — latest revision on top, like a part in PLM.</p>
+      <div class="timeline rev-timeline">
+        <div class="job reveal current" data-rev="E">
           <div class="when">Nov 2023 – Present · Torrance, CA</div>
           <h3>Singer Vehicle Design</h3>
           <div class="title">PLM &amp; Engineering Change Manager</div>
@@ -417,7 +425,7 @@
           <div class="stack"><b>Stack:</b> 3DEXPERIENCE · CATIA V5</div>
           <div class="stack"><b>Recognition:</b> Earned Certified ENOVIA Change Manager Professional (Dassault Systèmes)</div>
         </div>
-        <div class="job reveal">
+        <div class="job reveal" data-rev="D">
           <div class="when">Jan 2020 – Nov 2023 · Los Angeles, CA</div>
           <h3>Tata Technologies</h3>
           <div class="title">Solution Architect — 3DEXPERIENCE Platform</div>
@@ -426,7 +434,7 @@
           <div class="stack"><b>Stack:</b> 3DEXPERIENCE · DELMIA · SAP S/4HANA</div>
           <div class="stack"><b>Recognition:</b> Champion of the Month, 3DEXPERIENCE Platform (Dec 2020) · Selected for the Leadership Excellence Acceleration Program 2022–23</div>
         </div>
-        <div class="job reveal">
+        <div class="job reveal" data-rev="C">
           <div class="when">Jun 2016 – Jan 2020 · Pune, India &amp; Tochigi, Japan</div>
           <h3>GeometricPLM (HCL Technologies)</h3>
           <div class="title">Technical Lead &amp; Onsite PLM Consultant</div>
@@ -434,7 +442,7 @@
           <div class="chips"><span class="chip">Deployment strategy</span><span class="chip">Technical leadership</span><span class="chip">Widgets</span></div>
           <div class="stack"><b>Stack:</b> 3DSpace · 3DDashboard · UWA widgets · REST · UI3C · JPO · MQL</div>
         </div>
-        <div class="job reveal">
+        <div class="job reveal" data-rev="B">
           <div class="when">Mar 2013 – Jun 2016 · Mumbai, India (onsite in Finland &amp; Sweden)</div>
           <h3>Technia</h3>
           <div class="title">PLM Consultant</div>
@@ -442,7 +450,7 @@
           <div class="chips"><span class="chip">Medical devices</span><span class="chip">Platform upgrade</span><span class="chip">Data migration</span><span class="chip">TVC</span></div>
           <div class="stack"><b>Stack:</b> ENOVIA V6 · TVC · TIF</div>
         </div>
-        <div class="job reveal">
+        <div class="job reveal" data-rev="A">
           <div class="when">Jun 2010 – Mar 2013 · Pune &amp; Bangalore, India</div>
           <h3>IBM · 3DPLM Software Solutions</h3>
           <div class="title">PLM Package Solution Consultant · Software Engineer</div>
