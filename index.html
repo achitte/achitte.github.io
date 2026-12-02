@@ -164,7 +164,7 @@
   .more { font-weight: 600; font-size: 14px; color: var(--brand-2); }
 
   /* Book */
-  .book { display: grid; grid-template-columns: 250px 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
+  .book { display: grid; grid-template-columns: 150px 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
   .book-cover { width: 150px; height: 210px; border-radius: 6px 12px 12px 6px; background: linear-gradient(160deg, var(--brand), var(--brand-2)); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; box-shadow: 8px 10px 0 var(--accent); }
   .book-cover span { font-size: 13px; opacity: .8; }
   .book-cover b { font-family: "Fraunces", serif; font-size: 64px; line-height: 1; }
@@ -176,7 +176,7 @@
   .book-points li { margin-bottom: 8px; font-size: 15px; color: var(--muted); }
   .book-points b { color: var(--ink); }
   .book-quote { border-left: 3px solid var(--accent); padding-left: 14px; font-family: "Fraunces", serif; font-size: 18px; color: var(--brand); }
-  @media (max-width: 860px) { .book { grid-template-columns: 1fr; padding: 22px; } .book-cover { width: 110px; height: 150px; } .book-cover b { font-size: 46px; } .book-art { width: 100%; max-width: 260px; } }
+  @media (max-width: 860px) { .book { grid-template-columns: 1fr; padding: 22px; } .book-cover { width: 110px; height: 150px; } .book-cover b { font-size: 46px; } .book-art, .book-img { width: 120px; } }
 
   /* Case studies */
   .case { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
@@ -216,14 +216,7 @@
   .rev-timeline .job.current .when::after { content: "Current revision"; margin-left: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
   section.alt .rev-timeline .job::before { border-color: #efece4; }
   @media (max-width: 860px) { .rev-timeline { padding-left: 30px; } .rev-timeline .job::before { left: -47px; width: 28px; height: 28px; font-size: 13px; } }
-  .book-art { width: 250px; }
-  .book-stack { position: relative; height: 265px; }
-  .book-stack .cv { position: absolute; left: 0; top: 22px; z-index: 2; transform: rotate(-3deg); }
-  .book-stack .pg { position: absolute; left: 96px; top: 0; z-index: 1; transform: rotate(4deg); }
-  .book-page { display: block; width: 150px; height: auto; border-radius: 3px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 14px 30px rgba(0,0,0,.18); transition: transform .2s; }
-  .book-stack .pg:hover .book-page { transform: translateY(-4px) rotate(1deg); }
-  .book-stack .book-cover { position: absolute; left: 0; top: 22px; z-index: 2; }
-  .book-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .book-art { width: 150px; }
   .book-img { display: block; width: 150px; height: auto; border-radius: 4px 8px 8px 4px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 14px 30px rgba(0,0,0,.22); transition: transform .2s; }
   .book-art a:hover .book-img { transform: translateY(-3px); }
   .book-cover[hidden] { display: none; }
@@ -438,16 +431,12 @@
       <div class="sec-head reveal"><span class="eyebrow">Publications</span><h2>Published work</h2></div>
       <article class="book reveal">
         <div class="book-art">
-          <div class="book-stack">
-            <a class="pg" href="book-page-100.jpg" target="_blank" rel="noopener" title="Open Chapter 9's first page"><img class="book-page" src="book-page-100.jpg" alt="Page 100: the opening page of Chapter 9 with Amol Chitte's author bio" width="150" height="225"></a>
-            <a class="cv" href="https://www.aboutplm.com/adaptive-intelligence-book" target="_blank" rel="noopener"><img class="book-img" src="book-cover.jpg" alt="Cover of Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread" width="150" height="225"></a>
-            <div class="book-cover" aria-hidden="true" hidden><span>Ch.</span><b>9</b></div>
-          </div>
-          <p class="book-cap">Cover &amp; Chapter 9 opening page, p. 100. <a href="book-page-100.jpg" target="_blank" rel="noopener">Open page ↗</a></p>
+          <a href="https://www.aboutplm.com/adaptive-intelligence-book" target="_blank" rel="noopener"><img class="book-img" src="book-cover.jpg" alt="Cover of Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread" width="150" height="225"></a>
+          <div class="book-cover" aria-hidden="true" hidden><span>Ch.</span><b>9</b></div>
         </div>
         <div>
           <span class="eyebrow">Book chapter · Contributing author</span>
-          <h3>Orchestrating the Enterprise: Processes, Systems, and Decisions at Scale</h3>
+          <h3>Orchestrating the Enterprise: Process, Systems and Decisions at Scale</h3>
           <p class="book-src">Chapter 9 of <em>Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread</em> · Edited by Lionel Grealou · Sponsored by Aras · Launched at ACE 2026, Miami</p>
           <p><b>Integration connects. Orchestration aligns.</b> Most PLM environments confuse the two — and that is where the real cost hides. This chapter explains why "connected" does not mean "coherent", and how to close that gap at enterprise scale.</p>
           <p class="book-sub">Three patterns that cause the most damage:</p>
@@ -693,8 +682,6 @@
   (function () {
     var img = document.querySelector('.book-img'); if (!img) return;
     function fail() { var a = img.closest('a') || img; var d = a.nextElementSibling; if (d) d.hidden = false; a.remove(); }
-    var pgImg = document.querySelector('.book-page');
-    if (pgImg) { var hidePg = function () { var a = pgImg.closest('a'); if (a) a.remove(); var c = document.querySelector('.book-cap'); if (c) c.remove(); document.querySelector('.book-stack').style.height = '250px'; }; pgImg.addEventListener('error', hidePg); if (pgImg.complete && pgImg.naturalWidth === 0) hidePg(); }
     img.addEventListener('error', fail);
     if (img.complete && img.naturalWidth === 0) fail();
   })();
