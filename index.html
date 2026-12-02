@@ -98,7 +98,7 @@
   img.portrait { display: block; width: 100%; height: auto; object-fit: cover; border: 6px solid #fff; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .stat b { display: block; font-family: "Fraunces", serif; font-size: 30px; color: var(--brand); }
+  .stat b { display: block; font-family: "Fraunces", serif; font-size: clamp(24px, 6vw, 30px); color: var(--brand); white-space: nowrap; }
   .stat span { font-size: 13px; color: var(--muted); }
 
   /* Sections */
@@ -114,6 +114,7 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: transform .2s, box-shadow .2s; }
   .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
   .icon { width: 42px; height: 42px; border-radius: 10px; background: var(--chip); color: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: 18px; margin-bottom: 14px; }
+  .icon svg { width: 24px; height: 24px; }
   .card h3 { font-size: 19px; margin-bottom: 6px; }
   .card p { color: var(--muted); font-size: 15px; }
   .keys { margin-top: 12px; font-size: 12.5px; color: var(--brand-2); font-weight: 500; }
@@ -163,7 +164,7 @@
   .more { font-weight: 600; font-size: 14px; color: var(--brand-2); }
 
   /* Book */
-  .book { display: grid; grid-template-columns: 150px 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
+  .book { display: grid; grid-template-columns: 250px 1fr; gap: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
   .book-cover { width: 150px; height: 210px; border-radius: 6px 12px 12px 6px; background: linear-gradient(160deg, var(--brand), var(--brand-2)); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; box-shadow: 8px 10px 0 var(--accent); }
   .book-cover span { font-size: 13px; opacity: .8; }
   .book-cover b { font-family: "Fraunces", serif; font-size: 64px; line-height: 1; }
@@ -175,7 +176,7 @@
   .book-points li { margin-bottom: 8px; font-size: 15px; color: var(--muted); }
   .book-points b { color: var(--ink); }
   .book-quote { border-left: 3px solid var(--accent); padding-left: 14px; font-family: "Fraunces", serif; font-size: 18px; color: var(--brand); }
-  @media (max-width: 860px) { .book { grid-template-columns: 1fr; padding: 22px; } .book-cover { width: 110px; height: 150px; } .book-cover b { font-size: 46px; } }
+  @media (max-width: 860px) { .book { grid-template-columns: 1fr; padding: 22px; } .book-cover { width: 110px; height: 150px; } .book-cover b { font-size: 46px; } .book-art { width: 100%; max-width: 260px; } }
 
   /* Case studies */
   .case { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; }
@@ -215,6 +216,17 @@
   .rev-timeline .job.current .when::after { content: "Current revision"; margin-left: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
   section.alt .rev-timeline .job::before { border-color: #efece4; }
   @media (max-width: 860px) { .rev-timeline { padding-left: 30px; } .rev-timeline .job::before { left: -47px; width: 28px; height: 28px; font-size: 13px; } }
+  .book-art { width: 250px; }
+  .book-stack { position: relative; height: 265px; }
+  .book-stack .cv { position: absolute; left: 0; top: 22px; z-index: 2; transform: rotate(-3deg); }
+  .book-stack .pg { position: absolute; left: 96px; top: 0; z-index: 1; transform: rotate(4deg); }
+  .book-page { display: block; width: 150px; height: auto; border-radius: 3px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 14px 30px rgba(0,0,0,.18); transition: transform .2s; }
+  .book-stack .pg:hover .book-page { transform: translateY(-4px) rotate(1deg); }
+  .book-stack .book-cover { position: absolute; left: 0; top: 22px; z-index: 2; }
+  .book-cap { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .book-img { display: block; width: 150px; height: auto; border-radius: 4px 8px 8px 4px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 14px 30px rgba(0,0,0,.22); transition: transform .2s; }
+  .book-art a:hover .book-img { transform: translateY(-3px); }
+  .book-cover[hidden] { display: none; }
   /* Contact */
   .contact { text-align: center; }
   .contact .sec-head { margin: 0 auto 32px; }
@@ -235,12 +247,15 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
-  /* Mobile */
-  @media (max-width: 860px) {
+  /* Collapse the menu before it wraps */
+  @media (max-width: 1060px) {
     .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
     .menu.open { display: flex; }
     .menu a { display: block; padding: 14px 22px; border-top: 1px solid var(--line); }
     .menu-btn { display: block; }
+  }
+  /* Mobile */
+  @media (max-width: 860px) {
     .hero-grid, .about, .lab { grid-template-columns: 1fr; }
     .portrait { max-width: 200px; font-size: 56px; margin: 0 auto; grid-row: 1; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -262,11 +277,12 @@
       <li><a href="#about">About</a></li>
       <li><a href="#expertise">Expertise</a></li>
       <li><a href="#experience">Case studies</a></li>
+      <li><a href="#writing">Publications</a></li>
+      <li><a href="#journey">Experience</a></li>
       <li><a href="#toolkit">Toolkit</a></li>
       <li><a href="#credentials">Credentials</a></li>
       <li><a href="#community">Volunteering</a></li>
       <li><a href="#lab">Lab</a></li>
-      <li><a href="#writing">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -324,12 +340,12 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="eyebrow">Expertise</span><h2>Where I add the most value</h2></div>
       <div class="grid g3">
-        <div class="card reveal"><div class="icon">◇</div><h3>Solution architecture</h3><p>Target architecture, fit-gap studies and PoCs for greenfield and brownfield programs.</p><div class="keys">Blueprints · Fit-gap · PoC · Roadmaps</div></div>
-        <div class="card reveal"><div class="icon">⟳</div><h3>Engineering change</h3><p>Change architecture mapped to lifecycle stages, from concept to production release.</p><div class="keys">CR · CO · CA · Deviations · Traceability</div></div>
-        <div class="card reveal"><div class="icon">▤</div><h3>BOM &amp; manufacturing</h3><p>Linking design intent to manufacturing execution in DELMIA.</p><div class="keys">EBOM · MBOM · Bill of Process · Variants</div></div>
-        <div class="card reveal"><div class="icon">⇄</div><h3>PLM–ERP integration</h3><p>Moving parts, BOMs, routings and change records between PLM and ERP.</p><div class="keys">SAP S/4HANA · TIF · REST</div></div>
-        <div class="card reveal"><div class="icon">▦</div><h3>Governance &amp; EA</h3><p>Process standards, release rules and KPI dashboards that keep platforms healthy.</p><div class="keys">TOGAF 9 · ArchiMate · DS VEF</div></div>
-        <div class="card reveal"><div class="icon">◎</div><h3>Delivery &amp; adoption</h3><p>Leading onshore-offshore teams and bringing users along with the change.</p><div class="keys">PMP · Pre-sales · Prosci ADKAR</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h6"/></svg></div><h3>Solution architecture</h3><p>Target architecture, fit-gap studies and PoCs for greenfield and brownfield programs.</p><div class="keys">Blueprints · Fit-gap · PoC · Roadmaps</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.9"/><path d="M20 20v-4h-4"/></svg></div><h3>Engineering change</h3><p>Change architecture mapped to lifecycle stages, from concept to production release.</p><div class="keys">CR · CO · CA · Deviations · Traceability</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><rect x="9" y="10" width="6" height="4" rx="1"/><path d="M12 7v3M12 14v1.5M6 17v-1.5h12V17"/></svg></div><h3>BOM &amp; manufacturing</h3><p>Linking design intent to manufacturing execution in DELMIA.</p><div class="keys">EBOM · MBOM · Bill of Process · Variants</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="5" height="14" rx="1.5"/><rect x="17" y="5" width="5" height="14" rx="1.5"/><path d="M8.5 9.5h7m-2.5-2.5 2.5 2.5-2.5 2.5"/><path d="M15.5 14.5h-7m2.5 2.5-2.5-2.5 2.5-2.5"/></svg></div><h3>PLM–ERP integration</h3><p>Moving parts, BOMs, routings and change records between PLM and ERP.</p><div class="keys">SAP S/4HANA · TIF · REST</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><h3>Governance &amp; EA</h3><p>Process standards, release rules and KPI dashboards that keep platforms healthy.</p><div class="keys">TOGAF 9 · ArchiMate · DS VEF</div></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3.5"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg></div><h3>Delivery &amp; adoption</h3><p>Leading onshore-offshore teams and bringing users along with the change.</p><div class="keys">PMP · Pre-sales · Prosci ADKAR</div></div>
       </div>
     </div>
   </section>
@@ -413,7 +429,45 @@
       </div>
       <p class="reveal" style="margin:18px 0 0;"><a class="more" href="https://www.linkedin.com/in/amolchitte/details/recommendations/" target="_blank" rel="noopener">Read all 17 recommendations on LinkedIn →</a></p>
 
-      <div class="sec-head reveal" style="margin-top:56px;"><span class="eyebrow">Experience</span><h2>Professional journey</h2></div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Publications</span><h2>Published work</h2></div>
+      <article class="book reveal">
+        <div class="book-art">
+          <div class="book-stack">
+            <a class="pg" href="book-page-100.jpg" target="_blank" rel="noopener" title="Open Chapter 9's first page"><img class="book-page" src="book-page-100.jpg" alt="Page 100: the opening page of Chapter 9 with Amol Chitte's author bio" width="150" height="225"></a>
+            <a class="cv" href="https://www.aboutplm.com/adaptive-intelligence-book" target="_blank" rel="noopener"><img class="book-img" src="book-cover.jpg" alt="Cover of Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread" width="150" height="225"></a>
+            <div class="book-cover" aria-hidden="true" hidden><span>Ch.</span><b>9</b></div>
+          </div>
+          <p class="book-cap">Cover &amp; Chapter 9 opening page, p. 100. <a href="book-page-100.jpg" target="_blank" rel="noopener">Open page ↗</a></p>
+        </div>
+        <div>
+          <span class="eyebrow">Book chapter · Contributing author</span>
+          <h3>Orchestrating the Enterprise: Processes, Systems, and Decisions at Scale</h3>
+          <p class="book-src">Chapter 9 of <em>Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread</em> · Edited by Lionel Grealou · Sponsored by Aras · Launched at ACE 2026, Miami</p>
+          <p><b>Integration connects. Orchestration aligns.</b> Most PLM environments confuse the two — and that is where the real cost hides. This chapter explains why "connected" does not mean "coherent", and how to close that gap at enterprise scale.</p>
+          <p class="book-sub">Three patterns that cause the most damage:</p>
+          <ul class="book-points">
+            <li><b>Administrative release.</b> A lifecycle change triggers ERP procurement and manufacturing, then a supplier rejection or tooling gap shows up after commit. Integration didn't miss the step — it sped up the wrong decision.</li>
+            <li><b>Decentralized variant logic.</b> 150% BOMs live in spreadsheets or regional silos, so a safety-critical change reaches some variants but not all.</li>
+            <li><b>MBSE as documentation.</b> MBSE should cut decision time — showing impact before validation, not after.</li>
+          </ul>
+          <p class="book-quote">AI amplifies what's already there. More integration without clean lifecycle states, clear ownership and structured change governance isn't progress — it's faster misalignment.</p>
+          <div class="chips"><span class="chip">Change governance</span><span class="chip">Digital thread</span><span class="chip">Variant management</span><span class="chip">MBSE</span><span class="chip">Enterprise architecture</span></div>
+          <p style="margin-top:16px;"><a class="more" href="https://www.aboutplm.com/adaptive-intelligence-book" target="_blank" rel="noopener">Get the free digital copy →</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Experience</span><h2>Professional journey</h2></div>
       <p class="reveal rev-note">Career revision history — latest revision on top, like a part in PLM.</p>
       <div class="timeline rev-timeline">
         <div class="job reveal current" data-rev="E">
@@ -429,7 +483,7 @@
           <div class="when">Jan 2020 – Nov 2023 · Los Angeles, CA</div>
           <h3>Tata Technologies</h3>
           <div class="title">Solution Architect — 3DEXPERIENCE Platform</div>
-          <p>Owned end-to-end solution architecture from pre-sales through delivery, including the greenfield EV program in the case study above. Defined global solution architectures with DS best practices and the Value Engagement Framework, led solution design and demos for 4 pre-sales engagements, and mentored developers and consultants.</p>
+          <p>Owned end-to-end solution architecture from pre-sales through delivery, including the greenfield EV program in the case studies. Defined global solution architectures with DS best practices and the Value Engagement Framework, led solution design and demos for 4 pre-sales engagements, and mentored developers and consultants.</p>
           <div class="chips"><span class="chip">Greenfield</span><span class="chip">Fit-gap &amp; PoC</span><span class="chip">DELMIA</span><span class="chip">IaaS deployment</span><span class="chip">Pre-sales</span></div>
           <div class="stack"><b>Stack:</b> 3DEXPERIENCE · DELMIA · SAP S/4HANA</div>
           <div class="stack"><b>Recognition:</b> Champion of the Month, 3DEXPERIENCE Platform (Dec 2020) · Selected for the Leadership Excellence Acceleration Program 2022–23</div>
@@ -594,7 +648,6 @@
           <h3>From documents to models</h3>
           <p>I'm moving from PLM architecture into systems engineering — certified in 3DEXPERIENCE Systems Engineering, a member of INCOSE Los Angeles, and working toward INCOSE CSEP in 2027.</p>
           <p style="margin-top:10px;">In my current role I built requirements-to-change traceability, linking product specs and regulatory requirements to engineering changes. The next step is doing that in a connected model.</p>
-          <p style="margin-top:14px;"><a href="#writing">Read the notes →</a></p>
         </div>
         <ul class="questions reveal">
           <li>How do we trace a requirement all the way to a released part?</li>
@@ -605,33 +658,9 @@
     </div>
   </section>
 
-  <!-- WRITING -->
-  <section id="writing">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">Publications</span><h2>Published work</h2></div>
-      <article class="book reveal">
-        <div class="book-cover" aria-hidden="true"><span>Ch.</span><b>9</b></div>
-        <div>
-          <span class="eyebrow">Book chapter · Contributing author</span>
-          <h3>Orchestrating the Enterprise: Process, Systems and Decisions at Scale</h3>
-          <p class="book-src">Chapter 9 of <em>Adaptive Intelligence: Rethinking PLM in the Age of AI &amp; Digital Thread</em> · Edited by Lionel Grealou · Sponsored by Aras · Launched at ACE 2026, Miami</p>
-          <p><b>Integration connects. Orchestration aligns.</b> Most PLM environments confuse the two — and that is where the real cost hides. This chapter explains why "connected" does not mean "coherent", and how to close that gap at enterprise scale.</p>
-          <p class="book-sub">Three patterns that cause the most damage:</p>
-          <ul class="book-points">
-            <li><b>Administrative release.</b> A lifecycle change triggers ERP procurement and manufacturing, then a supplier rejection or tooling gap shows up after commit. Integration didn't miss the step — it sped up the wrong decision.</li>
-            <li><b>Decentralized variant logic.</b> 150% BOMs live in spreadsheets or regional silos, so a safety-critical change reaches some variants but not all.</li>
-            <li><b>MBSE as documentation.</b> MBSE should cut decision time — showing impact before validation, not after.</li>
-          </ul>
-          <p class="book-quote">AI amplifies what's already there. More integration without clean lifecycle states, clear ownership and structured change governance isn't progress — it's faster misalignment.</p>
-          <div class="chips"><span class="chip">Change governance</span><span class="chip">Digital thread</span><span class="chip">Variant management</span><span class="chip">MBSE</span><span class="chip">Enterprise architecture</span></div>
-          <p style="margin-top:16px;"><a class="more" href="https://www.aboutplm.com/adaptive-intelligence-book" target="_blank" rel="noopener">Get the free digital copy →</a></p>
-        </div>
-      </article>
-    </div>
-  </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="alt contact">
+  <section id="contact" class="contact">
     <div class="wrap">
       <div class="sec-head reveal"><span class="eyebrow">Contact</span><h2>Let's talk PLM</h2><p>Happy to talk PLM, systems engineering, enterprise architecture, MBSE and project management.</p></div>
       <div class="topics reveal">
@@ -660,6 +689,15 @@
 </footer>
 
 <script>
+  // Book cover: show book-cover.jpg if it exists, otherwise the drawn "Ch. 9" cover
+  (function () {
+    var img = document.querySelector('.book-img'); if (!img) return;
+    function fail() { var a = img.closest('a') || img; var d = a.nextElementSibling; if (d) d.hidden = false; a.remove(); }
+    var pgImg = document.querySelector('.book-page');
+    if (pgImg) { var hidePg = function () { var a = pgImg.closest('a'); if (a) a.remove(); var c = document.querySelector('.book-cap'); if (c) c.remove(); document.querySelector('.book-stack').style.height = '250px'; }; pgImg.addEventListener('error', hidePg); if (pgImg.complete && pgImg.naturalWidth === 0) hidePg(); }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  })();
   // Badge images: try our own copy first, then Credly, then show a text badge so nothing is ever blank
   document.querySelectorAll('img[data-abbr]').forEach(function (img) {
     function fail() {
